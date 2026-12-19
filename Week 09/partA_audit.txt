@@ -1,0 +1,71 @@
+A1  audit_design() on three matrices built from clinic_costs.csv (1,400 rows)
+
+--- Matrix 1: 9 measured + intercept + region (drop_first=True)
+  n                  1400
+  p                  13
+  rank               13
+  rank_deficiency    0
+  cond_X             2.5180e+06
+  cond_XtX           6.3402e+12
+  digits_lost        1.2802e+01
+  constant_columns   []
+  nan_columns        []
+  safe_to_invert     False
+
+--- Matrix 2: same, ALL FOUR region dummies
+  n                  1400
+  p                  14
+  rank               13
+  rank_deficiency    1
+  cond_X             3.4189e+21
+  cond_XtX           1.1689e+43
+  digits_lost        4.3068e+01
+  constant_columns   []
+  nan_columns        []
+  safe_to_invert     False
+
+--- Matrix 3: intercept + the three cost_*_pkr components
+  n                  1400
+  p                  4
+  rank               4
+  rank_deficiency    0
+  cond_X             7.6847e+04
+  cond_XtX           5.9055e+09
+  digits_lost        9.7713e+00
+  constant_columns   []
+  nan_columns        []
+  safe_to_invert     True
+
+cross-check against reglib.condition_report (comparison only):
+  shape         1400 x 13
+  rank          13
+  cond(X)       2.5180e+06
+  cond(X'X)     6.3402e+12   (the square -- this is what inv() sees)
+  digits lost   6.4 of ~16
+  safe to form (X'X)^-1 ?   yes
+  matrix 1: reglib says {'rank': 13, 'cond_X': 2517965.7503, 'cond_XtX': 6340151519759.057}
+  shape         1400 x 14
+  rank          13   RANK DEFICIENT by 1
+  cond(X)       3.4189e+21
+  cond(X'X)     1.1689e+43   (the square -- this is what inv() sees)
+  digits lost   21.5 of ~16
+  safe to form (X'X)^-1 ?   NO
+  dependent:    +1.000*intercept -1.000*region=East -1.000*region=North -1.000*region=South -1.000*region=West  =  0
+  matrix 2: reglib says {'rank': 13, 'cond_X': 3.418901082335633e+21, 'cond_XtX': 1.1688884610795762e+43}
+
+Matrix 3: R^2 of annual_cost_pkr on the three components = 1.0000000000
+  max |sum of components - annual_cost_pkr| over 1,400 rows = 0 rupees
+
+A2  the dummy trap
+  null-space vector (SVD): +1*intercept -1*region=East -1*region=North -1*region=South -1*region=West = 0
+  intercept - region=East - region=North - region=South - region=West = 0   (all four dummies sum to the intercept column)
+  pairwise |r| among the four dummies: 0.28 .. 0.38 -> edalib.twin_columns() pairs above 0.95: 0
+  np.linalg.inv(X'X) on matrix 2: no exception. cond(X'X) = 8.635e+21; max |entry of inverse| = 8.796e+12; X'X @ inv - I has max |entry| 7.311e+05
+  the beta built from it has max|beta| = 4.1269e+04 and R^2 = -78.9320  (platform-dependent noise)
+  fix chosen: drop one dummy (region=East becomes the reference level) -> matrix 1, rank 13 of 13, cond 2.5180e+06
+
+A3  scale spread (Task B needs it)
+  sd(income_household_pkr) = 248,695.00
+  sd(bmi)                  = 4.6900
+  ratio widest/narrowest   = 518,382x   (narrowest sd column: insured = 0.4798; the brief's 53,027 compares income with bmi: 53,027)
+  all other columns' sd: {'age_years': 14.888, 'bmi': 4.69, 'severity_index': 2.338, 'chronic_conditions': 1.143, 'visits_year': 2.482, 'days_inpatient': 1.552, 'distance_km': 8.375, 'insured': 0.48}

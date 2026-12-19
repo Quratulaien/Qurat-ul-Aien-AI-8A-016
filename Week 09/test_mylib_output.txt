@@ -1,0 +1,81 @@
+
+Task A
+------
+  [PASS] matrix 1 shape                                 got [1400.   13.]
+  [PASS] matrix 1 rank                                  got 13.
+  [PASS] matrix 1 cond(X) 2.5180e6                      got 2.517966
+  [PASS] matrix 2 rank                                  got 13.
+  [PASS] matrix 2 cond(X) > 1e20 (brief 2.45e21; platform noise) got 1.
+  [PASS] sd(income)                                     got 248694.99716
+  [PASS] sd(bmi)                                        got 4.689972
+  [PASS] scale ratio 53,027x                            got 53026.973481
+  8/8 passed
+
+Task B
+------
+  [PASS] X'X = diag(6,4,6)                              got [6. 4. 6.]
+  [PASS] X'y                                            got [300.  32.  18.]
+  [PASS] beta                                           got [50.  8.  3.]
+  [PASS] residuals                                      got [ 1. -1. -2.  2.  1. -1.]
+  [PASS] R2 = 155/161                                   got 0.962733
+  [PASS] se(beta)                                       got [0.816497 1.       0.816497]
+  [PASS] ols_five beta                                  got [20. 10.]
+  [PASS] ols_five R2                                    got 0.909091
+  [PASS] ols_five RMSE                                  got 4.472136
+  [PASS] ols_five MAE                                   got 4.
+  [PASS] worst solver disagreement < 4e-9               got 1.
+  [PASS] beta severity / visits / insured               got [ 2817.222298  -591.489279 -1353.036372]
+  [PASS] J optimum                                      got 3148538.297439
+  [PASS] raw GD eta=0.1 verdict DIVERGED                got 1.
+  [PASS] raw GD eta=1e-06 verdict DIVERGED              got 1.
+  [PASS] raw GD eta=1e-12 verdict stalled               got 1.
+  [PASS] raw GD eta=1e-14 verdict stalled               got 1.
+  [PASS] raw GD 1e-12 max|b-bQR| = 8374.56              got 8374.560583
+  [PASS] standardised GD converged                      got 1.
+  [PASS] standardised GD J = exact J                    got 3148538.297439
+  [PASS] back-transformed |b - bQR| < 1e-9              got 1.
+  21/21 passed
+
+Task C
+------
+  [PASS] split 979/421                                  got [979. 421.]
+  [PASS] memo: train R2                                 got 0.93053
+  [PASS] memo: test R2                                  got 0.938909
+  [PASS] memo: adj R2                                   got 0.929594
+  [PASS] memo: test RMSE                                got 1547.412906
+  [PASS] honest: train R2                               got 0.827416
+  [PASS] honest: test R2                                got 0.835934
+  [PASS] honest: adj R2                                 got 0.825272
+  [PASS] honest: test RMSE                              got 2535.872173
+  [PASS] honest test MAE                                got 2018.154172
+  [PASS] sd(annual_cost)                                got 6100.597974
+  [PASS] simple beta(visits)                            got 1711.866829
+  [PASS] multiple beta(visits), beta(severity)          got [-572.646597 2837.244854]
+  [PASS] R2 simple / multiple                           got [0.484902 0.803884]
+  [PASS] coef table intercept / severity beta           got [8196.658836 2756.164678]
+  [PASS] t(severity)                                    got 31.232864
+  16/16 passed
+
+Task D
+------
+  [PASS] p at 0                                         got [0.5 0.5 0.5 0.5]
+  [PASS] J at 0 = ln2                                   got 0.693147
+  [PASS] grad (db, dw)                                  got [ 0.  -0.5]
+  [PASS] after one step (b, w)                          got [0.  0.5]
+  [PASS] p after step                                   got [0.622459 0.731059 0.817574 0.880797]
+  [PASS] J after step                                   got 0.65392
+  [PASS] split 1680/720                                 got [1680.  720.]
+  [PASS] IRLS log-loss                                  got 0.280363
+  [PASS] IRLS intercept / glucose / family / activity   got [-10.861764   0.031866   0.769996  -0.173354]
+  [PASS] odds ratio family_history                      got 2.159757
+  10/10 passed
+
+Task E
+------
+  [PASS] prevalence                                     got 0.076389
+  [PASS] confusion TP FN FP TN                          got [  1.  54.   5. 660.]
+  [PASS] accuracy / precision / recall / F1 / spec      got [0.918056 0.166667 0.018182 0.032787 0.992481]
+  [PASS] thresholds in sweep (720 + the t=inf start = 721) got 721.
+  [PASS] AUC trapezoid = pairs                          got [0.738346 0.738346]
+  [PASS] leaked: accuracy / F1 / AUC / beta(meds)       got [0.966667 0.79661  0.96853  6.420074]
+  6/6 passed

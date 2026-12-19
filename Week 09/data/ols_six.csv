@@ -1,0 +1,7 @@
+unit,x1_staff_delta,x2_shift_delta,y_throughput
+U1,-1,-1,40
+U2,-1,1,44
+U3,0,-1,45
+U4,0,1,55
+U5,1,-1,56
+U6,1,1,60

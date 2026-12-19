@@ -1,0 +1,68 @@
+=== B1 by hand (ols_six) ===
+X'X =
+ [[6. 0. 0.]
+ [0. 4. 0.]
+ [0. 0. 6.]] 
+X'y = [300.  32.  18.] 
+beta = [50.  8.  3.] 
+e = [ 1. -1. -2.  2.  1. -1.] 
+sums Σe, Σx1e, Σx2e = [0. 0. 0.]
+SSE=12 SST=322 SSR=310 R2=0.9627329193 sigma2=4 se=[0.81649658 1.         0.81649658] t(b1)=8.000000
+regress y on x1 ALONE: [50.  8.] (beta1 = 8 again: orthogonal predictors)
+ols_five: beta=[20. 10.], R2=0.9090909091 (10/11=0.9090909091), RMSE=4.472136, MAE=4.000000
+
+=== B2 five solvers on Matrix 1 ===
+                              inv        solve     cholesky           qr          svd   max_abs_dev
+intercept             8374.560834  8374.560834  8374.560834  8374.560834  8374.560834  1.393346e-09
+age_years               32.798709    32.798709    32.798709    32.798709    32.798709  4.405365e-12
+bmi                     94.130292    94.130292    94.130292    94.130292    94.130292  2.934541e-11
+severity_index        2817.222298  2817.222298  2817.222298  2817.222298  2817.222298  7.230483e-11
+chronic_conditions      82.901265    82.901265    82.901265    82.901265    82.901265  8.085976e-12
+visits_year           -591.489279  -591.489279  -591.489279  -591.489279  -591.489279  3.296918e-11
+days_inpatient          53.955077    53.955077    53.955077    53.955077    53.955077  4.465761e-11
+distance_km             20.388177    20.388177    20.388177    20.388177    20.388177  4.678924e-12
+insured              -1353.036372 -1353.036372 -1353.036372 -1353.036372 -1353.036372  3.342393e-11
+income_household_pkr     0.000626     0.000626     0.000626     0.000626     0.000626  2.694091e-14
+region=North          -310.349428  -310.349428  -310.349428  -310.349428  -310.349428  1.875833e-11
+region=South             9.436695     9.436695     9.436695     9.436695     9.436695  1.491784e-11
+region=West           -169.434704  -169.434704  -169.434704  -169.434704  -169.434704  2.398792e-11
+agreement matrix (max abs difference):
+                    inv         solve      cholesky            qr           svd
+inv       0.000000e+00  2.473826e-10  3.510650e-10  5.475158e-10  1.393346e-09
+solve     2.473826e-10  0.000000e+00  1.036824e-10  3.001333e-10  1.145963e-09
+cholesky  3.510650e-10  1.036824e-10  0.000000e+00  1.964509e-10  1.042281e-09
+qr        5.475158e-10  3.001333e-10  1.964509e-10  0.000000e+00  8.458301e-10
+svd       1.393346e-09  1.145963e-09  1.042281e-09  8.458301e-10  0.000000e+00
+worst disagreement between any two solvers: 1.393e-09
+timing (ms, best of 20): {'inv': 0.037, 'solve': 0.036, 'cholesky': 0.062, 'qr': 0.228, 'svd': 0.265}
+beta(severity_index) = +2817.22
+beta(visits_year) = -591.49
+beta(insured) = -1353.04
+
+=== B3 the same five on the singular Matrix 2 (no exception is caught) ===
+   ('inv', 81920.0, -144.07431557990586)
+   ('solve', 37133.12612941643, 0.8306814718085808)
+   ('cholesky', 8370.871398844798, 0.8306814718085808)
+   ('qr', 1.649934118780293e+17, 0.8306059336170244)
+   ('svd', 6605.579179434441, 0.8306814718085808)
+  Cholesky is the one that can refuse: np.linalg.cholesky raises LinAlgError only if a pivot is <= 0 in floating point.
+  pinv: intercept and the four region dummies: {'intercept': np.float64(6605.6), 'region=East': np.float64(1769.0), 'region=North': np.float64(1458.6), 'region=South': np.float64(1778.4), 'region=West': np.float64(1599.5)}
+  pinv returns the MINIMUM-NORM solution among all solutions that fit equally well; the 4 dummies and the intercept are only identified up to adding c to the intercept and subtracting c from every dummy, so the individual numbers are not identified.
+  identified quantities, which every solver that fits agrees on: dummy differences e.g. North-East = -310.35 and the fitted values / R^2 = 0.830681
+
+=== B4 gradient descent ===
+optimum J (QR) = 3,148,538.297439
+  raw eta=0.1: DIVERGED after 2 steps; final J = 1.6651e+48; max|b - bQR| = 5.4949e+18
+  raw eta=1e-06: DIVERGED after 3 steps; final J = 2.0254e+38; max|b - bQR| = 6.0604e+13
+  raw eta=1e-12: stalled at 20,000 steps; final J = 1.5916e+08; max|b - bQR| = 8.3746e+03
+  raw eta=1e-14: stalled at 20,000 steps; final J = 1.5917e+08; max|b - bQR| = 8.3746e+03
+  standardised eta=0.5 (converged): 591 iterations (stop rule max|grad|<=1e-11); final J = 3,148,538.29743937; exact J = 3,148,538.29743937; max|b_back - bQR| = 4.047e-11
+  mu/sd come from the training matrix itself here (whole file: this is a solver test, not a prediction).
+  hist: standardised J at steps 0/1/10/100/500: [271691604.96, 71564983.63, 3791199.59, 3148580.94, 3148538.3]
+
+=== B5 two-parameter path: exact solution [11488.9729077  1711.8668291]; after 300 steps at eta=0.01 raw: [3943.5 2735.9]
+
+=== B6 oracle (comparison only) ===
+default sklearn (its tol=1e-6 is used as lstsq's cond, which truncates singular values below 1e-6*s_max; cond(X)=2.5e6 so one is dropped):
+  max |sklearn - my QR| = 8.408e+03   J(sklearn) = 3,800,071.1 vs exact 3,148,538.3
+sklearn with tol=1e-12 (nothing truncated): max |sklearn - my QR| = 2.365e-09   (brief: about 3.8e-9)

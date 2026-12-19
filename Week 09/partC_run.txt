@@ -1,0 +1,51 @@
+split: seed 9, train 979, test 421
+
+=== C1 metrics on ols_five ===
+R2 0.9090909091  adjR2 0.878788  RMSE 4.472136  MAE 4.000000  MAPE 9.2991%  RSE 5.773503  (SSE 100, SST 1100, n-p = 3 -> RSE = sqrt(100/3) = 5.773503)
+
+=== C2 memo's R2 vs honest ===
+{'model': "Memo's (with cost_outpatient_pkr)", 'train_R2': 0.93053, 'test_R2': 0.938909, 'adj_R2': 0.929594, 'test_RMSE': 1547.412906, 'test_MAE': 1226.58822, 'test_MAPE_pct': 5.595736}
+{'model': 'Honest (nine measured columns)', 'train_R2': 0.827416, 'test_R2': 0.835934, 'adj_R2': 0.825272, 'test_RMSE': 2535.872173, 'test_MAE': 2018.154172, 'test_MAPE_pct': 9.897331}
+sd(annual_cost_pkr) = 6,100.60
+noise columns (default_rng(9).standard_normal), fitted on all 1,400 rows as in the brief's table:
+  k       : [0, 1, 2, 3, 4, 5]
+  R2      : [0.830681, 0.830718, 0.830731, 0.830758, 0.831013, 0.831272]
+  adj R2  : [0.829217, 0.82913, 0.82902, 0.828924, 0.829058, 0.829197]
+  R2 rose every time: True | adj R2 rose 2 of 5 times
+
+=== C3 the sign flip ===
+cost ~ visits: beta +1711.87  R2 0.484902
+cost ~ visits + severity: beta(visits) -572.65 beta(severity) +2837.24  R2 0.803884; r(visits, severity) = +0.854553
+severity range 0.35 .. 10.00
+equal-width bands (severity in [lo, hi), last closed):
+  band : ['1-2', '2-3', '3-4', '4-5', '5-6', '6-7', '7-8', '8-9', '9-10']
+  n    : [96, 203, 251, 225, 180, 150, 102, 76, 102] sum 1385 of 1400
+  beta : [-406, -420, -443, -745, -351, -546, -256, -207, -190] | negative in 9 of 9
+equal-count deciles of severity: beta(visits) = [-260, -609, -380, -595, -702, -806, -414, -555, -14, -212] | negative in 10 of 10
+n-weighted within-decile slope = -454.6; pooled slope = +1711.9
+
+=== C4 coefficient table (honest model, 979 training rows) ===
+                      coefficient  std_error        t
+intercept               8196.6588   612.4957  13.3824
+age_years                 29.5740     5.4846   5.3922
+bmi                       99.1211    17.4986   5.6645
+severity_index          2756.1647    88.2457  31.2329
+chronic_conditions        46.6116    84.0616   0.5545
+visits_year             -564.3711    62.2455  -9.0669
+days_inpatient           135.6131    94.0286   1.4423
+distance_km               29.7162     9.2761   3.2035
+insured                -1323.3634   168.6834  -7.8453
+income_household_pkr       0.0005     0.0003   1.4359
+region=North            -167.4723   220.2046  -0.7605
+region=South              54.7569   227.5326   0.2407
+region=West             -165.4670   245.8969  -0.6729
+  (B2's intercept, fitted on all 1,400 rows: 8374.5608 ; the table above is the 979-row fit)
+test residuals: mean 18.5, sd 2,538.8, skew +0.066; corr(|e|, fitted) = -0.031
+  residual sd for lower-half fitted 2,637 vs upper-half 2,442
+residual standard error (train, n-p = 966) = 2,520.70
+top leverage / Cook rows (reglib.leverage_report, diagnostic only):
+      row  leverage  flag_2p_over_n     residual   cooks_d
+98    98  0.021867           False -7052.972019  0.013764
+804  804  0.141984            True -2134.216459  0.010635
+765  765  0.031544            True  4757.092700  0.009214
+wrote partC_metrics.csv partC_coef_table.csv partC_signflip.png partC_residuals.png

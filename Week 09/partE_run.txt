@@ -1,0 +1,59 @@
+split 1680/720; IRLS 8 iterations, train log-loss 0.28036271
+
+=== E1 ===
+test prevalence 0.076389; accuracy of predicting 'clear' for everybody 0.923611
+t=0.50 TP/FN/FP/TN = 1/54/5/660
+accuracy 0.918056 precision 0.166667 recall 0.018182 F1 0.032787 specificity 0.992481
+model accuracy minus do-nothing accuracy = -0.005556
+
+=== E2 ===
+the ten patients (y, my p): [('Q00005', 0, np.float64(0.600578)), ('Q01578', 1, np.float64(0.557679)), ('Q00204', 1, np.float64(0.212158)), ('Q00841', 1, np.float64(0.123537)), ('Q00444', 0, np.float64(0.114367)), ('Q00678', 1, np.float64(0.074773)), ('Q00484', 0, np.float64(0.061313)), ('Q00250', 0, np.float64(0.032861)), ('Q00641', 1, np.float64(0.016037)), ('Q01644', 0, np.float64(0.004317))]
+concordant pairs 16 of 25; AUC = 0.64
+thresholds in the sweep (incl. one above the maximum): 721
+AUC trapezoid 0.73834586  concordant pairs 0.73834586
+AUC sklearn (oracle, comparison only) 0.73834586
+average precision (step-wise) 0.1818 vs baseline 0.0764
+   mean_p  observed   n
+0  0.0123    0.0139  72
+1  0.0235    0.0139  72
+2  0.0348    0.0000  72
+3  0.0457    0.0556  72
+4  0.0590    0.0417  72
+5  0.0740    0.0833  72
+6  0.0926    0.0694  72
+7  0.1234    0.1667  72
+8  0.1728    0.1250  72
+9  0.3187    0.1944  72
+
+=== E3 threshold table (test rows) ===
+   t  TP  FN  FP  TN  precision  recall     F1  accuracy  cost_PKR
+0.05  50   5 392 273     0.1131  0.9091 0.2012    0.4486   2468000
+0.10  37  18 195 470     0.1595  0.6727 0.2578    0.7042   4020000
+0.15  22  33 115 550     0.1606  0.4000 0.2292    0.7944   6400000
+0.20  14  41  65 600     0.1772  0.2545 0.2090    0.8528   7640000
+0.30   8  47  22 643     0.2667  0.1455 0.1882    0.9042   8548000
+0.50   1  54   5 660     0.1667  0.0182 0.0328    0.9181   9740000
+0.70   0  55   0 665     0.0000  0.0000 0.0000    0.9236   9900000
+0.90   0  55   0 665     0.0000  0.0000 0.0000    0.9236   9900000
+break-even probability C_FP/(C_FP+C_FN) = 0.0217
+threshold with the lowest cost on the TRAIN rows (the one that may be chosen): t = 0.02, train cost 5,676,000 -> per patient 3,379
+  at that t on the test rows: cost PKR 2,500,000 (per patient 3,472); best possible on test, for reference, is t=0.04 at PKR 2,172,000
+  t=0.05: test cost PKR 2,468,000
+  t=0.1: test cost PKR 4,020,000
+  t=0.5: test cost PKR 9,740,000
+  'treat nobody' (t=1.0): PKR 9,900,000;   'refer everybody': PKR 2,660,000
+
+=== the leak ===
+IRLS 10 iterations; accuracy 0.966667 F1 0.796610 AUC 0.968530; beta(meds_dispensed) +6.42007, odds ratio 614.05
+  TP/FN/FP/TN = (47, 8, 16, 649); cost at t=0.5 PKR 1,504,000; at chosen t=0.02: PKR 764,000
+  how it shows up without the dictionary: association of each column with the target
+    P(diagnosis=1 | meds=1) = 0.7376;  P(diagnosis=1 | meds=0) = 0.0071;  P(meds=1 | diagnosis=1) = 0.9327
+    corr(age_years, diagnosis) = +0.120
+    corr(bmi, diagnosis) = +0.120
+    corr(glucose_mgdl, diagnosis) = +0.156
+    corr(sbp_mmhg, diagnosis) = +0.047
+    corr(family_history, diagnosis) = +0.111
+    corr(smoker, diagnosis) = +0.078
+    corr(activity_hrs_week, diagnosis) = -0.080
+    corr(meds_dispensed, diagnosis) = +0.810
+wrote partE_*.png partE_threshold_table.csv

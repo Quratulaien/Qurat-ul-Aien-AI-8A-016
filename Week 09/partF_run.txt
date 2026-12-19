@@ -1,0 +1,7 @@
+full sample: simple +1711.87, multiple -572.65
+2000 resamples (default_rng(9), rows drawn with replacement)
+simple   beta(visits): mean +1712.03 sd 45.72  95% percentile interval [+1625.42, +1799.91]
+multiple beta(visits): mean -573.25 sd 55.36  95% percentile interval [-680.29, -467.17]
+gap between the intervals: 2,092.6 PKR/visit; resamples with simple > 0: 1.0000, multiple < 0: 1.0000, both at once: 1.0000
+simple minus multiple, per resample: mean 2,285.3, min 2,070.3
+beta(severity) in multiple: mean +2837.86, interval [+2720.83, +2953.55]

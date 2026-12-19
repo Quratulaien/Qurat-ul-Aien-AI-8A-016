@@ -1,0 +1,60 @@
+=== D1 hand step on logit_four.csv ===
+1  p at w=b=0: [0.5 0.5 0.5 0.5]
+2  J = 0.6931471806   (ln 2 = 0.6931471806)
+3  dJ/db = np.float64(0.0)   4  dJ/dw = np.float64(-0.5)
+5  after one step at eta=1: b = np.float64(0.0), w = np.float64(0.5)
+6  p: [0.622459 0.731059 0.817574 0.880797]
+7  J = 0.6539199902
+
+separability: IRLS on the same data, run for exactly k iterations (no early stop)
+  IRLS    10 iterations: beta = (-46.6783, +18.6713)  log-loss = 4.411e-05  boundary -b0/b1 = 2.5000000
+  IRLS    20 iterations: beta = (-96.6790, +38.6716)  log-loss = 2.002e-09  boundary -b0/b1 = 2.5000000
+  IRLS    28 iterations: beta = (-136.6790, +54.6716)  log-loss = 6.716e-13  boundary -b0/b1 = 2.5000000
+  IRLS    40 iterations: the Newton step cannot be computed, X'WX is singular in float64 (every weight p(1-p) has collapsed); the last good iterate is the one before
+  IRLS   100 iterations: the Newton step cannot be computed, X'WX is singular in float64 (every weight p(1-p) has collapsed); the last good iterate is the one before
+  IRLS  1000 iterations: the Newton step cannot be computed, X'WX is singular in float64 (every weight p(1-p) has collapsed); the last good iterate is the one before
+  GD eta=1    10 steps:      beta = (-1.2394, +0.6932)  log-loss = 4.451e-01  boundary = 1.7878634
+  GD eta=1   100 steps:      beta = (-5.7191, +2.3955)  log-loss = 1.492e-01  boundary = 2.3874209
+  GD eta=1  1000 steps:      beta = (-14.3162, +5.8005)  log-loss = 2.728e-02  boundary = 2.4681045
+
+split: seed 9, train 1680, test 720; prevalence train 0.1000
+design audit (train): {'n': 1680, 'p': 9, 'rank': 9, 'cond_X': 1909.4656275004177}
+
+=== D3 IRLS on RAW columns: 8 iterations (tol 1e-12 on max|step|); log-loss 0.28036271
+intercept           -10.861764
+age_years             0.036499
+bmi                   0.069677
+glucose_mgdl          0.031866
+sbp_mmhg              0.014166
+family_history        0.769996
+smoker                0.451873
+activity_hrs_week    -0.173354
+sex=M                 0.238005
+log-loss by iteration: ['0.693147', '0.321153', '0.285581', '0.280551', '0.280363', '0.280363', '0.280363', '0.280363', '0.280363']
+
+=== D2 gradient descent (30,000 steps max) ===
+  raw eta=0.1: stalled after 30000 steps; log-loss 13.31607584; max|b-b_IRLS| = 30.75
+  raw eta=0.0001: stalled after 30000 steps; log-loss 0.32231559; max|b-b_IRLS| = 10.84
+  raw eta=1e-06: stalled after 30000 steps; log-loss 0.33158305; max|b-b_IRLS| = 10.86
+  (predict 0.5 for everyone scores 0.693147; predicting the training prevalence scores 0.325083)
+  standardised eta=0.5: converged in 1084 steps; log-loss 0.28036271; max|b_back - b_IRLS| = 2.06e-08
+  steps needed by stopping rule max|grad|<=1e-8: 827; <=1e-10: 1084; <=1e-12: 1341
+
+=== D4 odds ratios ===
+                        beta  odds_ratio                 unit
+intercept         -10.861764    0.000019        baseline odds
+age_years           0.036499    1.037174             per year
+bmi                 0.069677    1.072162            per kg/m2
+glucose_mgdl        0.031866    1.032379            per mg/dL
+sbp_mmhg            0.014166    1.014267             per mmHg
+family_history      0.769996    2.159757              vs none
+smoker              0.451873    1.571252        vs non-smoker
+activity_hrs_week  -0.173354    0.840840  per extra hour/week
+sex=M               0.238005    1.268716       male vs female
+  family_history OR 2.15976: p 0.05 -> 0.1021 (+5.21 percentage points; odds 0.0526 -> 0.1137)
+  family_history OR 2.15976: p 0.40 -> 0.5901 (+19.01 percentage points; odds 0.6667 -> 1.4398)
+
+=== D5 oracle (comparison only) ===
+  sklearn C=1e+12: max|sklearn - my IRLS| = 2.807e-06
+  sklearn C=1: max|sklearn - my IRLS| = 5.498e+00
+wrote partD_convergence.png partD_coefficients.csv
