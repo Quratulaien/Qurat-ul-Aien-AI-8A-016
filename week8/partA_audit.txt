@@ -1,0 +1,156 @@
+
+====================================================================================================
+1. AUDIT - screening_panel.csv AS FILED
+====================================================================================================
+rows x cols: 9,300 x 48
+columns read_csv returns as text: 14  numeric: 34
+  text: ['patient_id', 'district_code', 'district_name', 'visit_date', 'sex', 'age_band', 'urban_rural', 'batch_id', 'smoking', 'diet_quality', 'insurance', 'assay_counts_raw', 'panel_version', 'cohort']
+                        dtype     n  missing  missing_pct  distinct      min      max  constant  text_but_numeric  has_negative
+column                                                                                                                         
+patient_id                str  9300        0         0.00      9000                       False             False         False
+district_code             str  9300        0         0.00        26                       False             False         False
+district_name             str  9300        0         0.00        62                       False             False         False
+visit_date                str  9300        0         0.00       469                       False             False         False
+sex                       str  9300        0         0.00         8                       False             False         False
+age_years               int64  9300        0         0.00        73        0      999     False             False         False
+age_band                  str  9300        0         0.00         4                       False             False         False
+urban_rural               str  9300        0         0.00         3                       False             False         False
+batch_id                  str  9300        0         0.00        45                       False             False         False
+smoking                   str  9300        0         0.00        12                       False             False         False
+diet_quality              str  9300        0         0.00         6                       False             False         False
+insurance                 str  8962      338         3.63         3                       False             False         False
+activity_score        float64  8856      444         4.77       925      0.0    100.0     False             False         False
+bmi                   float64  9082      218         2.34       328      3.2    118.5     False             False         False
+sbp_mmhg                int64  9300        0         0.00       135        0      214     False             False         False
+dbp_mmhg                int64  9300        0         0.00       124        8      170     False             False         False
+pulse_bpm               int64  9300        0         0.00        81       37      131     False             False         False
+glucose_mgdl          float64  9300        0         0.00      1123     53.4    193.2     False             False         False
+glucose_mmol          float64  9300        0         0.00      4260    2.964   10.721     False             False         False
+hba1c_pct             float64  6919     2381        25.60       444     -1.0     9.36     False             False          True
+chol_total_mgdl       float64  9300        0         0.00      1807     42.1    317.4     False             False         False
+hdl_mgdl              float64  9300        0         0.00       669     -2.3     92.9     False             False          True
+trig_mgdl             float64  9300        0         0.00      2336     26.0    744.7     False             False         False
+ldl_calc_mgdl         float64  9300        0         0.00      1871    -36.3    266.4     False             False          True
+creatinine_mgdl       float64  9300        0         0.00       145     0.45     2.32     False             False         False
+egfr                  float64  9300        0         0.00       962     26.1    146.2     False             False         False
+hb_gdl                float64  9300        0         0.00       107      8.4     21.2     False             False         False
+wbc_k                 float64  9300        0         0.00       967     2.78     17.7     False             False         False
+platelets_k             int64  9300        0         0.00       375       26      488     False             False         False
+alt_u                 float64  9300        0         0.00       718      4.8    199.5     False             False         False
+ast_u                 float64  9300        0         0.00       573      5.9     97.9     False             False         False
+tsh_miu               float64  9300        0         0.00       598     0.33    11.95     False             False         False
+crp_mgl               float64  9300        0         0.00      1122     0.05    43.18     False             False         False
+vitd_ngml             float64  9300        0         0.00       439    -12.2   9999.0     False             False          True
+ferritin_ngml         float64  9300        0         0.00      2172     -9.0    696.3     False             False          True
+albumin_gdl           float64  9146      154         1.66       229     2.89     5.54     False             False         False
+sodium_mmol           float64  9300        0         0.00       176    130.3    149.5     False             False         False
+potassium_mmol        float64  9300        0         0.00       238     2.75     5.54     False             False         False
+plate_well_noise      float64  9300        0         0.00      8700 -144.885  149.133     False             False          True
+machine_drift_units   float64  9300        0         0.00      7426    269.4   732.88     False             False         False
+assay_counts_raw          str  9300        0         0.00      6833                       False             False         False
+income_household_pkr    int64  9300        0         0.00      6814    33500  8509800     False             False         False
+panel_version             str  9300        0         0.00         1                        True             False         False
+consent_flag            int64  9300        0         0.00         2        0        1     False             False         False
+cohort                    str  9300        0         0.00         2                       False             False         False
+questionnaire_arm       int64  9300        0         0.00         2        0        1     False             False         False
+meds_dispensed          int64  9300        0         0.00         2        0        1     False             False         False
+diagnosis               int64  9300        0         0.00         2        0        1     False             False         False
+
+patient_id unique? False   surplus key rows: 300
+
+-- duplicates (edalib.duplicate_report) --
+  rows: 9300
+  exact_duplicate_rows: 240
+  distinct_keys: 9000
+  rows_with_repeated_key: 600
+  surplus_rows: 300
+  keys_whose_rows_conflict: 60
+  conflict_columns: {'visit_date': 60, 'glucose_mgdl': 60, 'glucose_mmol': 60, 'sbp_mmhg': 58}
+
+-- spellings of categorical columns (distinct as filed) --
+  sex: 8 distinct
+  smoking: 12 distinct
+  diet_quality: 6 distinct
+  district_code: 26 distinct
+  district_name: 62 distinct
+  sex      : {"'F'": 3664, "'M'": 3521, "'Female'": 477, "'Male'": 456, "'f'": 364, "'m'": 352, "' F'": 240, "'M '": 226}
+  smoking  : {'never': 4333, 'current': 1714, 'former': 1392, 'Never': 457, 'NEVER': 359, 'non-smoker': 247, 'Current': 210, 'Former': 163, 'CURRENT': 134, 'FORMER': 129, 'smoker': 83, 'ex-smoker': 79}
+  diet     : {"'fair'": 3969, "'poor'": 2738, "'good'": 2072, "'fair '": 255, "'poor '": 154, "'good '": 112}
+  district_code: ['D 20', 'D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10', 'D11', 'D12', 'D13', 'D14', 'D15', 'D16', 'D17', 'D18', 'D19', 'D20', 'D21', 'D22', 'D23', 'D24', 'd13']
+  insurance: read_csv NaN = 338; file literally says 'N/A' in 338; empty cells 0
+
+-- operator codes and impossible values (edalib.code_scan + domain limits) --
+       column  code  rows   pct  share_of_column
+    age_years   999    42 0.452             0.45
+    hba1c_pct    -1   265 2.849             3.83
+    vitd_ngml  9999   100 1.075             1.08
+ferritin_ngml    -9    74 0.796             0.80
+  age_years==0: 15   sbp==0: 12   dbp>=sbp: 62   bmi outside 12-70: 44
+  negative concentrations (not coded): hdl<0 1, vitd<0 16, ferritin<0 excl -9 0
+  assay_counts_raw is text: sample ['25,817', '23,777', '27,091'] (thousands separator)
+
+-- blanks and their mechanism (edalib.missingness_report) --
+        column  missing  missing_pct      depends_most_on      d            mechanism
+     hba1c_pct     2646        28.45         glucose_mmol -0.887             not MCAR
+activity_score      444         4.77              crp_mgl  0.121 consistent with MCAR
+     insurance      338         3.63          platelets_k  0.139 consistent with MCAR
+           bmi      218         2.34 income_household_pkr -0.176 consistent with MCAR
+   albumin_gdl      154         1.66      creatinine_mgdl -0.208             not MCAR
+  hba1c_pct unusable: 2381 blank + 265 coded -1 = 2646 = 28.5% of rows
+
+-- dates --
+  yyyy-mm-dd: 8767   dd/mm/yyyy: 533   other: 0
+  of the dd/mm rows, a month-first parse would FAIL on 339 and silently ACCEPT 194; 179 of those land on a different day (15 have day==month and are harmless by luck)
+
+-- joins (as filed) --
+  batch_id not in lab_batches: 135 rows, 7 distinct: ['B900', 'B901', 'B902', 'B903', 'B904', 'B905', 'B906']
+  district_code matching register AS FILED (both sides): 8,600 of 9,300
+  register codes not in geojson: ['D 20', 'D00', 'd13']
+
+-- derived / twin / constant columns --
+  |r|>0.95 pairs: [('glucose_mgdl', 'glucose_mmol', 0.999999), ('chol_total_mgdl', 'ldl_calc_mgdl', 0.965493)]
+  exact linear combinations of others: [('glucose_mgdl', 0.00116844), ('glucose_mmol', 0.00116838), ('chol_total_mgdl', 0.00122736), ('hdl_mgdl', 0.00428938), ('trig_mgdl', 0.0039618), ('ldl_calc_mgdl', 0.00119289)]
+        column  distinct       cv  top_value_share  near_constant
+   sodium_mmol       176 0.018760           0.0187          False
+  consent_flag         2 0.025410           0.9994           True
+   albumin_gdl       229 0.085237           0.0130          False
+potassium_mmol       238 0.091268           0.0118          False
+  consent_flag==0 rows: 6   panel_version distinct: 1
+  largest/smallest raw variance needs scaling: income_household_pkr sd = 720,364, creatinine sd = 0.22
+
+====================================================================================================
+1b. AUDIT - lab_batches.csv AS FILED
+====================================================================================================
+rows 39, distinct batch_id 38
+machine labels: {'Architect-ci4100': 11, 'Cobas-c702': 10, 'Cobas-c501': 9, 'Alinity-ci': 7, 'cobas c501': 1, 'COBAS-C501': 1}
+duplicate rows: 1
+
+====================================================================================================
+1c. AUDIT - district_health.csv AS FILED
+====================================================================================================
+rows 25, codes: ['D 20', 'D00', 'D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10', 'D11', 'D12', 'D14', 'D15', 'D16', 'D17', 'D18', 'D19', 'D21', 'D22', 'D23', 'D24', 'd13']
+population over all 25 rows: 60,747,000
+range of denominators: population 468000 - 10966000 | screened 19049 - 541912  (none zero -> safe to divide)
+
+====================================================================================================
+2. CLEAN
+====================================================================================================
+
+age_band evidence: egfr residual on the 159 disagreeing rows = 0.047 using age_years vs 0.104 using the filed band's midpoint (agreeing rows: 0.058) -> age_years is the true parent
+
+Friedewald check: max |ldl_calc - (chol - hdl - trig/5)| = 0.140
+
+====================================================================================================
+3. AFTER THE CLEAN PASS (compare with the brief)
+====================================================================================================
+rows 9,000   distinct patient_id 9,000
+distinct district_code 24  district_name 24
+sex     : {'F': 4604, 'M': 4396}
+smoking : {'never': 5221, 'current': 2062, 'former': 1717}
+prevalence of diagnosis: 0.2590 (2,331 of 9,000); as filed with duplicates: 0.2584
+age_band: {'18-29': 1509, '30-44': 3140, '45-59': 2986, '60+': 1365}
+district join to repaired register: 9,000 of 9,000
+hba1c_pct usable: 6,445; mean 6.650 (memo's 6.65)
+r(sbp, dbp) = 0.9231
+
+wrote clean/screening_clean.csv (9,000 rows), lab_batches_clean.csv (38), district_health_clean.csv (24), partA_decisions.md (30 decisions)

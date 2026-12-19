@@ -1,0 +1,10 @@
+Model,Accuracy,AUC
+All 24 columns,0.8706,0.926
+"SelectKBest(k=10), inside the pipeline",0.8707,0.9264
+"LDA, 1 component",0.8702,0.9242
+"PCA, k = 2",0.8364,0.8856
+"PCA, k = 4 (elbow)",0.8542,0.9054
+"PCA, k = 6",0.862,0.9179
+"PCA, k = 10",0.8656,0.9184
+"PCA, k = 19 (95% rule)",0.8683,0.9226
+"PCA, k = 24",0.8706,0.926

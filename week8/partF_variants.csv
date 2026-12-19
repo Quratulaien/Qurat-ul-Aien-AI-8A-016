@@ -1,0 +1,11 @@
+variant,pc1_pct,k80,k95,elbow_k,pc1_top3_loadings,first4_subspace_overlap,pc1_cosine
+"0 baseline: median fill, standardised, 24 cols, all rows",17.96,12,19,4,"glucose_mgdl -0.41, bmi -0.38, trig_mgdl -0.36",1.0,1.0
+a1 mean fill instead of median,17.97,12,19,4,"glucose_mgdl -0.41, bmi -0.38, trig_mgdl -0.36",1.0,1.0
+"a2 complete cases only (n=5,707 of 9,000)",18.53,12,19,4,"glucose_mgdl -0.41, hba1c_pct -0.39, bmi -0.39",0.999,0.999
+a3 hba1c regression-filled on glucose (others median),18.77,12,19,4,"glucose_mgdl -0.41, hba1c_pct -0.40, bmi -0.38",0.999,0.998
+a4 blanks filled with 0 (a deliberately bad fill),16.2,13,20,4,"glucose_mgdl -0.40, trig_mgdl -0.36, hdl_mgdl +0.35",0.991,0.985
+b1 NOT standardised (same 24 columns),37.71,4,7,2,"ferritin_ngml +0.72, platelets_k +0.69, vitd_ngml +0.06",0.209,0.012
+"b2 NOT standardised, all 31 cols (memo setup)",100.0,1,1,1,"income_household_pkr +1.00, assay_counts_raw +0.00, trig_mgdl -0.00",0.285,0.436
+c1 keep the 3 derived twins (27 cols),19.69,12,20,1,"glucose_mgdl +0.38, glucose_mmol +0.38, bmi +0.34",0.995,0.999
+"d1 drop the 5% most extreme rows on PC1 (n=8,550)",15.61,12,20,4,"glucose_mgdl -0.45, bmi -0.42, trig_mgdl -0.39",1.0,0.977
+d2 control: drop a RANDOM 5% of rows,17.88,12,19,4,"glucose_mgdl -0.41, bmi -0.38, trig_mgdl -0.37",1.0,1.0
